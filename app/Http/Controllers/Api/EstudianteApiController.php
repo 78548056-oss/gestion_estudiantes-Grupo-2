@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use App\Models\Estudiante;
 
 class EstudianteApiController extends Controller
@@ -22,7 +23,14 @@ class EstudianteApiController extends Controller
      */
     public function store(Request $request)
     {
-        $data = $request->validate(['nombre' => ['required', 'string', 'max:100'], 'apellido' => ['required', 'string', 'max:100'], 'email' => ['required', 'email', 'unique:estudiantes,email'], 'carrera' => ['required', 'string', 'max:150'], 'ciclo' => ['required', 'integer', 'min:1', 'max:6'],]);
+        $data = $request->validate([
+            'nombre' => ['required', 'string', 'max:100'],
+            'apellido' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150', 'unique:estudiantes,email'],
+            'carrera' => ['required', 'in:Diseño y Programación Web,Contabilidad,Prótesis Dental'],
+            'ciclo' => ['required', 'integer', 'min:1', 'max:12'],
+            'telefono' => ['nullable', 'string', 'max:20'],
+        ]);
         $estudiante = Estudiante::create($data);
         return response()->json(['mensaje' => 'Estudiante registrado', 'data' => $estudiante], 201);
     }
@@ -30,28 +38,16 @@ class EstudianteApiController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Estudiante $estudiante)
     {
-        $estudiante = Estudiante::find($id);
-        if (!$estudiante) {
-            return response()->json(['mensaje' => 'Estudiante no encontrado'], 404);
-        }
         return response()->json(['data' => $estudiante], 200);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Estudiante $estudiante)
     {
-        $estudiante = Estudiante::find($id);
-
-        if (!$estudiante) {
-            return response()->json([
-                'mensaje' => 'Estudiante no encontrado'
-            ], 404);
-        }
-
         $data = $request->validate([
             'nombre' => ['sometimes', 'required', 'string', 'max:100'],
             'apellido' => ['sometimes', 'required', 'string', 'max:100'],
@@ -59,10 +55,12 @@ class EstudianteApiController extends Controller
                 'sometimes',
                 'required',
                 'email',
-                'unique:estudiantes,email,' . $estudiante->id
+                'max:150',
+                Rule::unique('estudiantes', 'email')->ignore($estudiante->id),
             ],
-            'carrera' => ['sometimes', 'required', 'string', 'max:150'],
-            'ciclo' => ['sometimes', 'required', 'integer', 'min:1', 'max:6'],
+            'carrera' => ['sometimes', 'required', 'in:Diseño y Programación Web,Contabilidad,Prótesis Dental'],
+            'ciclo' => ['sometimes', 'required', 'integer', 'min:1', 'max:12'],
+            'telefono' => ['sometimes', 'nullable', 'string', 'max:20'],
         ]);
 
         $estudiante->update($data);
@@ -76,12 +74,8 @@ class EstudianteApiController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Estudiante $estudiante)
     {
-        $estudiante = Estudiante::find($id);
-        if (!$estudiante) {
-            return response()->json(['mensaje' => 'Estudiante no encontrado'], 404);
-        }
         $estudiante->delete();
         return response()->json(null, 204);
     }

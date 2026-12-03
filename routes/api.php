@@ -18,4 +18,4 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::apiResource('estudiantes', EstudianteApiController::class);
+Route::middleware('auth:sanctum')->apiResource('estudiantes', EstudianteApiController::class);

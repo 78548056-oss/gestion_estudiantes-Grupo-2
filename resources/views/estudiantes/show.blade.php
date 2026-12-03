@@ -7,6 +7,9 @@
 
     <p><strong>Nombre:</strong> {{ $estudiante->nombre }} {{ $estudiante->apellido }}</p>
     <p><strong>Email:</strong> {{ $estudiante->email }}</p>
+    @if ($estudiante->telefono)
+        <p><strong>Teléfono:</strong> {{ $estudiante->telefono }}</p>
+    @endif
     <p><strong>Carrera:</strong> {{ $estudiante->carrera }}</p>
     <p><strong>Ciclo:</strong> {{ $estudiante->ciclo }}</p>
 

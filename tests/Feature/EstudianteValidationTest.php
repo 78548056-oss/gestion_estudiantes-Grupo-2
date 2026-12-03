@@ -3,12 +3,15 @@
 namespace Tests\Feature;
 
 use App\Models\Estudiante;
+use App\Models\User;
 use Tests\TestCase;
 
 class EstudianteValidationTest extends TestCase
 {
     public function test_validation_errors_are_displayed_and_input_is_preserved(): void
     {
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+
         $response = $this->from(route('estudiantes.create'))
             ->post(route('estudiantes.store'), [
                 'nombre' => 'Ana',
@@ -30,6 +33,8 @@ class EstudianteValidationTest extends TestCase
 
     public function test_phone_field_is_present_and_shown_in_student_details(): void
     {
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+
         $estudiante = Estudiante::factory()->create([
             'nombre' => 'Luis',
             'apellido' => 'Pérez',
