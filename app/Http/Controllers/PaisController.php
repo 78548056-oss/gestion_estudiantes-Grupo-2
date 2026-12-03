@@ -32,11 +32,10 @@ class PaisController extends Controller
         
         try {
             // Paso 6: Enviar petición HTTP a REST Countries
-            $url = 'https://api.restcountries.com/countries/v5/names.common/' . rawurlencode($paisBuscado) . '?pretty=1';
-            //$url = 'https://api-inexistente-ejemplo.invalid' . rawurlencode($paisBuscado) . '?pretty=1';
+            $url = 'https://restcountries.com/v3.1/name/' . rawurlencode($paisBuscado);
 
 
-            $response = Http::withToken(config('services.restcountries.key'))
+            $response = Http
                 ->acceptJson()
                 ->timeout(10)
                 ->get($url);
@@ -71,7 +70,7 @@ class PaisController extends Controller
 
             // Paso 8: Procesar la respuesta JSON
             $datos = $response->json();
-            $pais = data_get($datos, 'data.objects.0');
+            $pais = is_array($datos) ? ($datos[0] ?? null) : null;
             if (!$pais) {
                 return view('paises.consultar', [
                     'pais' => null,

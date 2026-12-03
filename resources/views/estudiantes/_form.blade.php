@@ -19,6 +19,13 @@
 @enderror
 <br>
 
+<label>Teléfono</label>
+<input type="tel" name="telefono" value="{{ old('telefono', $estudiante->telefono ?? '') }}" maxlength="20">
+@error('telefono')
+    <small style="color: red;">{{ $message }}</small>
+@enderror
+<br>
+
 <label>Carrera</label>
 <select name="carrera" required>
     <option value="">Seleccione una carrera</option>

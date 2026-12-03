@@ -5,18 +5,17 @@
 </form>
 
 @if ($pais)
-<h2>{{ $pais['names']['common'] ?? 'Sin nombre' }}</h2>
+<h2>{{ $pais['name']['common'] ?? 'Sin nombre' }}</h2>
 @php
 $capitales = collect($pais['capital'] ?? [])
-->pluck('name')
-->filter()
-->implode(', ');
+    ->filter()
+    ->implode(', ');
 @endphp
 <p>Capital: {{ $capitales ?: 'No registrada' }}</p>
 <p>Región: {{ $pais['region'] ?? 'No disponible' }}</p>
 <p>Población: {{ number_format($pais['population'] ?? 0) }}</p>
-@if (!empty($pais['flag']['url_png']))
-<img src="{{ $pais['flag']['url_png'] }}"
+@if (!empty($pais['flags']['png']))
+<img src="{{ $pais['flags']['png'] }}"
 alt="Bandera"
 width="180">
 @endif

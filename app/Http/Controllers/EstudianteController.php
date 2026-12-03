@@ -28,6 +28,7 @@ class EstudianteController extends Controller
             'email' => ['required', 'email', 'max:150', 'unique:estudiantes,email'],
             'carrera' => ['required', 'in:Diseño y Programación Web, Contabilidad, Prótesis Dental'],
             'ciclo' => ['required', 'integer', 'min:1', 'max:12'],
+            'telefono' => ['nullable', 'string', 'max:20'],
         ], [
             'nombre.required' => 'Escribe el nombre del estudiante.',
             'apellido.required' => 'Escribe los apellidos.',
